@@ -1,0 +1,8 @@
+# Keep every file in this skill LF-only, even on a core.autocrlf=true checkout.
+#
+# Why this file exists: the scripts are shebang entry points (`#!/usr/bin/env bash`,
+# `#!/usr/bin/env python3`) that get copied to Linux hosts. With CRLF endings the
+# kernel looks for an interpreter literally named "/usr/bin/env bash\r" and fails with
+# "bad interpreter". Git's autocrlf conversion silently causes exactly that, so the
+# rule travels with the skill instead of living in the repo root.
+* text=auto eol=lf
